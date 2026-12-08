@@ -1,26 +1,171 @@
+/* Tailwind CSS v4 (default for create-next-app).
+   On Tailwind v3, replace the next line with:
+   @tailwind base; @tailwind components; @tailwind utilities; */
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.print-only {
+  display: none;
+}
+
+.seo-guide h2 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.seo-guide h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 650;
+}
+.seo-guide p {
+  margin-bottom: 0.9rem;
+  line-height: 1.7;
+  color: rgb(51 65 85);
+  max-width: 72ch;
+}
+.seo-guide ul {
+  margin: 0 0 0.9rem 1.25rem;
+  list-style: disc;
+  line-height: 1.7;
+  color: rgb(51 65 85);
+  max-width: 72ch;
+}
+
+/* Mobile / touch: 44px tap targets and 16px inputs (prevents iOS Safari zoom-on-focus). */
+@media (pointer: coarse), (max-width: 767px) {
+  button,
+  select,
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea {
+    min-height: 40px;
+  }
+  button[aria-label] {
+    min-width: 40px;
+  }
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+/* Keep the sticky header from eating too much of a small screen. */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 6rem;
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  /* Hide navigation, footer, input forms and all interactive chrome. */
+  header,
+  footer,
+  nav,
+  .site-nav,
+  .site-footer,
+  .no-print,
+  .seo-guide {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #94a3b8 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    margin-bottom: 8mm;
+  }
+
+  .sheet-fig,
+  .print-show {
+    display: block !important;
+  }
+
+  .kpi-grid {
+    display: grid !important;
+  }
+
+  .planner-sticky {
+    position: static !important;
+  }
+
+  .planner-canvas {
+    height: 70vh !important;
+  }
+
+  .svg-zoom {
+    width: 100% !important;
+  }
+
+  svg {
+    max-width: 100%;
+    height: auto;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Short screens (phones in landscape): never pin the planner canvas, it would cover everything. */
+@media (max-height: 599px) and (max-width: 1023px) {
+  .planner-sticky {
+    position: static !important;
+  }
+}
+
+/* Minimum readable text size on phones. */
+@media (max-width: 767px) {
+  .text-\[10px\],
+  .text-\[11px\] {
+    font-size: 12px !important;
+  }
 }
